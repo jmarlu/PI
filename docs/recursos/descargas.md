@@ -33,6 +33,10 @@ La plantilla incluye los dos scripts y un playbook **de inicio**, no una
 solución terminada. Es normal que sus documentos tengan apartados pendientes
 antes de hacer la práctica; esos pendientes no deben quedar en la entrega final.
 
+La plantilla actual distingue la instalación y las cuatro revisiones de la
+fase 4 dentro de `docs/03-instalacion-proxmox.md`. Si ya tienes trabajo, añade
+solo los apartados que te falten; conserva tus documentos y tu historial.
+
 - [Ejemplo Ansible ampliado para Samba](archivos/ansible-samba.zip).
 - [Playbook ampliado](archivos/ansible-samba/playbook.yml).
 - [Inventario de ejemplo](archivos/ansible-samba/inventory.ini).

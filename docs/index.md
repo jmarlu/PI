@@ -15,6 +15,10 @@ la documentación inicial en Markdown.** No empieces por instalar Proxmox.
 2. Lee la [guía de la práctica](proyecto/practica.md) y localiza sus fases.
 3. Localiza tu clase en el [calendario de sesiones](clases/index.md).
 
+Si no sabes qué recurso abrir, consulta
+[cómo usar los materiales](recursos/como-usar-materiales.md): distingue las
+tareas de cada fase, la teoría de apoyo y los ejemplos para practicar.
+
 ## El laboratorio que entregarás
 
 | Elemento | Resultado verificable |

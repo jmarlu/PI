@@ -12,6 +12,56 @@ Son mecanismos diferentes aunque ambos eviten instalar todo desde cero.
 [Plantillas y clones de VM](https://pve.proxmox.com/pve-docs/chapter-qm.html)
 y [plantillas de CT](https://pve.proxmox.com/pve-docs/chapter-pct.html).
 
+## ISO, plantilla y clon: ejemplo de un mismo proyecto {#iso-plantilla-clon}
+
+Imagina que vas a preparar `srv-aso` y `cli-linux` con el mismo Linux mínimo.
+Estos objetos intervienen en momentos distintos:
+
+| Objeto | Qué contiene o representa | Uso en el proyecto |
+|---|---|---|
+| ISO de instalación | El instalador de Linux | Instalar la VM base |
+| Archivo de plantilla CT | Un sistema de archivos preparado para LXC | Crear el contenedor base, sin instalar desde una ISO |
+| Base preparada | Una VM o un CT con los paquetes y el acceso común revisados | Probar y limpiar antes de convertir |
+| Plantilla propia | La base convertida en origen reutilizable | Crear los invitados del proyecto |
+| Clon | Un invitado creado a partir de esa base | Asignarle identidad y función propias |
+
+**Recorrido VM:** ISO → VM base → preparación y limpieza → plantilla → clon.
+
+**Recorrido LXC:** archivo CT descargado → CT base → preparación y limpieza
+→ plantilla propia → clon.
+
+Por ejemplo, descargar un archivo Debian CT resuelve el origen del contenedor,
+pero todavía no demuestra que tu plantilla incluya el usuario administrativo,
+los paquetes y el acceso que has decidido utilizar. Eso se comprueba después.
+La distinción entre ambos recorridos se desarrolla en los manuales oficiales
+de [VM](https://github.com/proxmox/pve-docs/blob/master/qm.adoc) y
+[LXC](https://github.com/proxmox/pve-docs/blob/master/pct.adoc).
+
+## Qué se conserva y qué cambia: ejemplo resuelto {#herencia-ejemplo}
+
+| Elemento de `linux-base-v1` | Resultado esperado en los clones | Por qué |
+|---|---|---|
+| Linux mínimo, zona horaria y paquetes comunes | Se conservan | Evitan repetir la preparación |
+| Usuario administrativo y permisos previstos | Se conservan si forman parte del diseño | Permiten administrar con la cuenta autorizada |
+| Clave pública autorizada del administrador | Puede conservarse si administrará ambos clones | Autoriza a ese administrador; su clave privada permanece en su equipo |
+| Claves privadas de host SSH | Deben ser propias de cada invitado | Identifican al servidor al que te conectas |
+| Hostname, IP y MAC | Se comprueban y asignan sin duplicados | Identifican sistemas e interfaces diferentes |
+| `machine-id` | Debe ser propio en cada clon con systemd | Identifica la instalación |
+| Datos y cuentas del servicio ASO | Se preparan después, donde correspondan | El cliente no necesita heredar el servicio del servidor |
+
+No confundas las **claves del administrador** con las **claves de host**.
+La misma clave pública del administrador puede autorizar acceso a varios
+equipos. En cambio, que dos clones compartan la clave privada que identifica
+al servidor SSH es un problema de preparación de la plantilla.
+
+Cambiar solo `/etc/hostname` tampoco demuestra que todo esté resuelto.
+En systemd, `machine-id` no cambia por renombrar el equipo. Su preparación
+como imagen reutilizable tiene un procedimiento propio y puede verse afectada
+por la identidad de D-Bus; consulta la
+[referencia de systemd](https://www.freedesktop.org/software/systemd/man/latest/machine-id.html#Initialization).
+En el repositorio basta con documentar que la comparación fue correcta;
+no hace falta publicar el identificador completo.
+
 ## Clon completo y clon enlazado
 
 | Propiedad | Completo | Enlazado |
@@ -68,6 +118,20 @@ metadatos, snapshots, compresión y bloques modificados cambian el resultado.
 El ejemplo solo explica por qué compartir una base ahorra espacio a cambio
 de dependencia. Mide el backend real antes de aceptar el presupuesto.
 
+### Elegir para este laboratorio: dos decisiones razonadas
+
+- **Caso A: prima recuperar con menos dependencias.** Hay espacio suficiente
+  y se elige un clon completo. La memoria explica que dispone de un disco
+  independiente de la base y que las copias se guardan aparte. Sigue siendo
+  necesario medir el espacio y probar la restauración.
+- **Caso B: prima reducir la copia inicial.** El almacenamiento admite clones
+  enlazados y se elige esa opción. Se documenta qué base necesitan y cómo se
+  conservará. Si la opción no está disponible, se adapta el diseño y se
+  justifica la alternativa.
+
+En ambos casos se valida la identidad. El tipo de clon describe la relación
+entre discos; no acredita que el hostname, la IP o las claves SSH sean nuevos.
+
 ## Las identidades que pueden duplicarse
 
 Un clon no debe reutilizar sin revisión todo lo que encontró en la base:
@@ -120,7 +184,7 @@ esté autorizado y sus datos se hayan protegido.
 Cloud-init proporciona inicialización de instancias a partir de datos como
 usuario, clave pública, nombre y red, cuando la imagen está preparada para
 ello. Proxmox puede facilitar esos datos mediante su integración.
-[Cloud-init en Proxmox](https://pve.proxmox.com/pve-docs/cloud-init.html).
+[Cloud-init en Proxmox](https://pve.proxmox.com/wiki/Cloud-Init_Support).
 
 Ansible aplica la configuración descrita en el playbook y permite volver a comprobarla y corregirla durante la vida del servidor. Puede utilizarse después de cloud-init: este prepara el primer arranque y Ansible configura y mantiene el servicio.
 
@@ -158,3 +222,6 @@ Responde en `docs/04-plantilla-linux.md`:
 4. ¿Qué harías con clones existentes después de corregir la plantilla?
 
 Aplica estas ideas en el [procedimiento de plantilla, servidor y cliente](plantillas.md).
+Puedes seguir el [ejemplo VM](plantillas.md#ejemplo-vm) o el
+[ejemplo LXC](plantillas.md#ejemplo-lxc) y contrastar el resultado con la
+[tabla de validación](plantillas.md#registro-validacion).

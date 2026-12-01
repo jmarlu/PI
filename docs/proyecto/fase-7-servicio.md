@@ -82,12 +82,42 @@ smbclient -L //IP_SRV_ASO -U alumno1
 smbclient //IP_SRV_ASO/grupo_asir -U alumno1
 ```
 
+Listar el recurso es el primer paso. Para demostrar que se puede usar,
+sube un fichero de prueba y recupéralo con la otra cuenta autorizada.
+Por ejemplo, desde el cliente y en un recurso de laboratorio donde no exista
+ya un archivo con ese nombre:
+
+```bash
+printf 'Prueba del Proyecto Intermodular\n' > /tmp/prueba-pi.txt
+smbclient //IP_SRV_ASO/grupo_asir -U alumno1 -c 'put /tmp/prueba-pi.txt prueba-pi.txt'
+smbclient //IP_SRV_ASO/grupo_asir -U profesor -c 'get prueba-pi.txt /tmp/prueba-leida-pi.txt'
+cmp /tmp/prueba-pi.txt /tmp/prueba-leida-pi.txt
+```
+
+Sustituye `IP_SRV_ASO` por la dirección de tu servidor. Cada cuenta introduce
+su contraseña cuando se le pide. Si `cmp` termina con código 0 y sin salida,
+los dos archivos tienen el mismo contenido. Conserva el archivo de prueba
+si vas a utilizarlo después en la fase de copias.
+
+Para la prueba denegada, usa la cuenta de laboratorio ajena a `grupo_asir`
+que has preparado en el servidor:
+
+```bash
+smbclient //IP_SRV_ASO/grupo_asir -U intruso -c 'ls'
+```
+
+`intruso` es un nombre de ejemplo: esa cuenta debe existir en Linux y tener
+credenciales Samba válidas. Si todavía no la has creado, hazlo como las
+anteriores, pero sin añadirla al grupo autorizado. Comprueba su pertenencia
+con `id intruso` en el servidor. El rechazo debe deberse al acceso al recurso;
+si falla la autenticación, revisa primero la cuenta y la contraseña.
+
 ## Qué guardar en tu repositorio
 
 - Estado del servicio con `systemctl`.
 - Fragmento de configuración sin contraseñas.
-- `testparm`.
-- `getfacl /srv/grupo_asir`.
+- En Samba, salida de `testparm` y de `getfacl /srv/grupo_asir`.
+- Para otro servicio aprobado, validación de configuración y permisos con sus herramientas correspondientes.
 - Prueba de acceso correcto.
 - Prueba de acceso denegado con un usuario no autorizado.
 - Logs relevantes si hubo incidencias.

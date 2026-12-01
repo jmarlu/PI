@@ -93,7 +93,34 @@ Si propones no encender servidor y cliente a la vez, tampoco has demostrado
 las pruebas cliente-servidor del proyecto. Esa restricción debe contrastarse
 con el trabajo que realmente tienes que ejecutar.
 
-### Caso resuelto C: la plantilla también puede consumir
+### Caso resuelto C: equipo con poca memoria {#equipo-con-poca-memoria}
+
+Supón que `free -h` muestra 7,6 GiB utilizables en el ordenador. Asignar
+8 GiB a la VM dejaría sin memoria suficiente al sistema que la ejecuta.
+Una propuesta para estudiar con el profesor sería:
+
+| Nivel | RAM de este ejemplo |
+|---|---:|
+| Memoria utilizable del ordenador | 7,6 GiB |
+| VM Proxmox en VirtualBox | 4 GiB |
+| Resto para LliureX, aplicaciones y margen exterior | 3,6 GiB |
+| Dentro de Proxmox: sistema del nodo | 2 GiB |
+| Dentro de Proxmox: servidor LXC ligero | 1 GiB |
+| Dentro de Proxmox: cliente LXC sin escritorio | 512 MiB |
+| Margen interior previsto | 512 MiB |
+
+Los cuatro últimos valores suman los 4 GiB asignados a Proxmox. Es un
+presupuesto ajustado, pensado para un servicio ligero y dos contenedores;
+no garantiza que cualquier servicio o escritorio quepa. Tras instalar,
+recalcula con la memoria que ve el nodo y observa el consumo real.
+
+Antes de aceptar la propuesta, arranca servidor y cliente a la vez y prueba
+el servicio mientras sigues pudiendo administrar el nodo y el anfitrión.
+Si no responde bien, habrá que reducir la carga o acordar otro equipo o
+reparto. Apagar el cliente cada vez que se usa el servidor impediría hacer
+la prueba cliente-servidor que pide el proyecto.
+
+### Caso resuelto D: la plantilla también puede consumir
 
 Una plantilla preparada y apagada ocupa disco, pero no ejecuta la carga de una
 VM arrancada. Su clon de ensayo sí consume memoria y CPU al iniciarse.

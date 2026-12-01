@@ -19,8 +19,10 @@ con autorización del profesor; no se dispone de un equipo adicional por alumno.
 - Conserva fuera del equipo cualquier dato que deba mantenerse.
 - No publiques contraseñas de instalación ni capturas que las incluyan.
 
-Los 6-8 GB asignados a la VM son una orientación para
-este laboratorio, **no el mínimo oficial universal**. Debes reservar memoria
+Los 6–8 GiB asignados a la VM son una orientación para
+este laboratorio, **no el mínimo oficial universal**. Ajusta el reparto al
+equipo; si tiene poca RAM, estudia el [ejemplo con LXC ligeros](recursos.md#equipo-con-poca-memoria).
+Debes reservar memoria
 para Proxmox, invitados y margen. El uso de ZFS u otros servicios modifica
 las necesidades. En un puesto de 16 GB no asignes los 16 GB a Proxmox:
 el sistema anfitrión, VirtualBox, navegador, editor y Ansible también consumen RAM.
@@ -33,7 +35,7 @@ equipo del alumno y ejecutas Proxmox en una VM de VirtualBox local.
 1. Investiga el hardware real del equipo, el espacio libre y la versión de VirtualBox.
 2. Reserva recursos al anfitrión y define CPU, RAM y VDI de la VM Proxmox.
 3. Crea la VM de 64 bits; revisa el soporte anidado si vas a usar KVM interno.
-4. Configura NAT y solo-anfitrión en VirtualBox, conforme a la guía local.
+4. Configura Red NAT `NatNetwork` y solo-anfitrión en VirtualBox, conforme a la guía local.
 5. Instala Proxmox en el VDI con la ISO autorizada.
 6. Accede desde el navegador del mismo host al panel de tu nodo.
 7. Prepara la red de invitados y comprueba tanto administración como salida a repositorios.

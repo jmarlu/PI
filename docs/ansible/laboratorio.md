@@ -9,9 +9,10 @@ El objetivo es aprender cómo se utilizan variables, plantillas y comprobaciones
 ## 1. Preparar Ansible
 
 Necesitas Python compatible, entorno virtual y acceso a los paquetes. El
-material se comprueba con `ansible-core 2.21.3`, que requiere Python 3.12 o
-posterior dentro de sus versiones admitidas en el controlador. Contrasta la
-[matriz de soporte](https://docs.ansible.com/projects/ansible-core/devel/reference_appendices/release_and_maintenance.html)
+material se comprueba con `ansible-core 2.21.3`: el controlador admite Python
+3.12–3.14 y los destinos Linux, Python 3.9–3.14. Comprueba la versión de los
+dos equipos; un Python más nuevo tampoco garantiza compatibilidad. Contrasta la
+[matriz de soporte](https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html#ansible-core-support-matrix)
 si utilizas otra combinación.
 
 En un equipo Debian/Ubuntu/LliureX compatible y autorizado, si faltan los

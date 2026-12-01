@@ -61,15 +61,20 @@ Configuración orientativa de la VM Proxmox:
 | Recurso | Valor recomendado |
 |---|---:|
 | vCPU | 2; hasta 4 solo si el host mantiene margen suficiente |
-| RAM | 6-8 GB |
-| Disco | 80 GB |
-| Red | NAT para salida y solo-anfitrión para gestión/laboratorio; según diseño autorizado |
+| RAM | 6–8 GiB si el equipo anfitrión tiene margen; ajusta la propuesta si dispone de menos memoria |
+| Disco | 80 GiB orientativos, con espacio físico suficiente |
+| Red | Red NAT `NatNetwork` para salida y solo-anfitrión para gestión/laboratorio |
 | Virtualización | VT-x/AMD-V del host; exponer virtualización anidada en VirtualBox si se usarán VMs KVM internas |
 
 Reserva RAM y disco para el sistema anfitrión, VirtualBox, navegador,
 editor y Ansible además de la VM Proxmox. Dentro de esa VM, reserva recursos
 para Proxmox, servidor, cliente y margen. Un disco VDI dinámico no garantiza
 que haya espacio físico para llenarlo.
+
+Con un ordenador de 8 GB no asignes esos 8 GB completos a Proxmox. En el
+[ejemplo para un equipo con poca memoria](../proxmox/recursos.md#equipo-con-poca-memoria)
+puedes ver cómo estudiar una alternativa con LXC ligeros. Es una propuesta
+que debes comprobar con tu equipo y el profesor, no un mínimo que todos deban copiar.
 
 Si VirtualBox puede ejecutar Proxmox pero no exponer KVM anidado, podrás usar
 LXC si el profesor valida su funcionamiento y el servicio. Sin soporte

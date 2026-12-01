@@ -64,12 +64,12 @@ La memoria se escribe desde el primer día y se cierra en la sesión 33.
 | [6](../proyecto/fase-2-red.md) | [Fase 2](../proyecto/fase-2-red.md) | Diseno final | Revision del diseno antes de instalar | Corregir diagrama, plan de instalacion y checklist | Hito de diseno aprobado |
 | [7](../proxmox/instalacion.md) | [Fase 3](../proyecto/fase-3-instalacion.md) | Instalacion | Instalación de Proxmox en VirtualBox; instalación física solo como opción autorizada | Instalar Proxmox en el entorno asignado | Capturas de instalacion |
 | [8](../proxmox/red-almacenamiento.md) | [Fase 3](../proyecto/fase-3-instalacion.md) | Red del nodo | IP de gestion, hostname, repositorios y actualizacion | Configurar red base y actualizar nodo | `pveversion`, red y acceso web |
-| [9](../recursos/incidencias.md#nodo-y-red) | [Fase 3](../proyecto/fase-3-instalacion.md) | Validacion nodo | Errores tipicos de instalacion, DNS, gateway y acceso | Resolver incidencias y documentar nodo operativo | `03-instalacion-proxmox.md` completo |
+| [9](../recursos/incidencias.md#nodo-y-red) | [Fase 3](../proyecto/fase-3-instalacion.md) | Validacion nodo | Errores tipicos de instalacion, DNS, gateway y acceso | Resolver incidencias y documentar nodo operativo | Instalación documentada en `03-instalacion-proxmox.md`; la configuración base continúa en S10–12 |
 | [10](../proxmox/almacenamiento-teoria.md) | [Fase 4](../proyecto/fase-4-configuracion.md) | Almacenamiento | Storages, ISOs, backups y plantillas | Configurar almacenamiento y subir/seleccionar ISO | Capturas de storage |
 | [11](../proxmox/operacion-recuperacion.md#administrar-con-alcance-limitado) | [Fase 4](../proyecto/fase-4-configuracion.md) | Seguridad base | Usuarios, permisos, firewall y acceso remoto | Aplicar controles minimos autorizados | Tabla de usuarios/permisos |
 | [12](../proyecto/fase-4-configuracion.md) | [Fase 4](../proyecto/fase-4-configuracion.md) | Hito Proxmox | Revision tecnica de nodo, red y almacenamiento | Completar documentacion de administracion base | Hito Proxmox validado |
 | [13](../proxmox/plantillas.md) | [Fase 5](../proyecto/fase-5-plantilla.md) | Plantilla I | VM/CT base, paquetes minimos y actualizaciones | Crear sistema Linux base | `04-plantilla-linux.md` iniciado |
-| [14](../proxmox/plantillas.md#configuracion-comun-dentro-del-linux-base) | [Fase 5](../proyecto/fase-5-plantilla.md) | Plantilla II | SSH, usuario sudo, qemu agent/cloud-init si procede | Preparar acceso y configuracion comun | Prueba SSH y paquetes instalados |
+| [14](../proxmox/plantillas.md#configuracion-comun-dentro-del-linux-base) | [Fase 5](../proyecto/fase-5-plantilla.md) | Plantilla II | SSH y sudo; QEMU Guest Agent solo en VM, cloud-init como ampliación de VM | Preparar acceso y configuracion comun | Prueba SSH y paquetes instalados |
 | [15](../proxmox/clonado-teoria.md) | [Fase 5](../proyecto/fase-5-plantilla.md) | Plantilla III | Limpieza, conversion a plantilla y clonado | Convertir en plantilla y crear clon de prueba | Evidencia de template |
 | [16](../proxmox/clonado-teoria.md#criterio-de-aceptacion) | [Fase 5](../proyecto/fase-5-plantilla.md) | Validacion plantilla | Criterios de plantilla reutilizable | Corregir plantilla y documentar procedimiento | Plantilla validada |
 | [17](../proxmox/plantillas.md#desplegar-las-dos-maquinas) | [Fase 6](../proyecto/fase-6-despliegue.md) | VM/LXC servidor | Despliegue de `srv-aso` desde plantilla | Crear servidor ASO con IP y hostname | Maquina `srv-aso` operativa |
@@ -84,8 +84,8 @@ La memoria se escribe desde el primer día y se cierra en la sesión 33.
 | [26](../proyecto/automatizacion.md#dos-scripts-propios-adaptados) | [Fase 8](../proyecto/fase-8-automatizacion.md) | Bash | Scripts de inventario y copia; variables y errores | Crear `inventario.sh` y `backup_servicio.sh` | Scripts Bash ejecutados |
 | [27](../ansible/inventario-conexion.md) | [Fase 8](../proyecto/fase-8-automatizacion.md) | Ansible I | Inventario, conexion SSH y estructura de playbook | Crear `inventory.ini` y primer `playbook.yml` | Ping Ansible correcto |
 | [28](../ansible/playbooks.md) | [Fase 8](../proyecto/fase-8-automatizacion.md) | Ansible II | Instalacion, configuracion, servicios y validacion | Automatizar parte del servicio ASO | Playbook ejecutado correctamente |
-| [29](../proxmox/operacion-recuperacion.md#snapshot-backup-y-copia-del-servicio) | [Fase 9](../proyecto/fase-9-copias.md) | Backup | Snapshots, backups Proxmox y copia de servicio | Crear copia antes de cambio controlado | Backup documentado |
-| [30](../proyecto/fase-9-copias.md#restauracion-obligatoria) | [Fase 9](../proyecto/fase-9-copias.md) | Restauracion | Procedimiento de recuperacion y RTO | Simular fallo, restaurar y probar servicio | Restauracion demostrada |
+| [29](../proxmox/operacion-recuperacion.md#snapshot-backup-y-copia-del-servicio) | [Fase 9](../proyecto/fase-9-copias.md) | Backup | Snapshots, backups Proxmox y copia de servicio | Copiar ambos invitados y el servicio antes del ensayo | Tres copias con destino, alcance y resultado documentados |
+| [30](../proyecto/fase-9-copias.md#restauracion-obligatoria) | [Fase 9](../proyecto/fase-9-copias.md) | Restauracion | Recuperación de fichero, RPO y RTO | Simular pérdida de un fichero, recuperarlo y verificarlo desde el cliente | Descarga nueva comprobada y tiempo registrado; invitado completo como ampliación |
 | [31](../proyecto/fase-10-rendimiento.md) | [Fase 10](../proyecto/fase-10-rendimiento.md) | Rendimiento | CPU, RAM, disco, red y lectura de metricas | Ejecutar pruebas y comentar resultados | `09-rendimiento-seguridad.md` iniciado |
 | [32](../proyecto/fase-11-seguridad.md) | [Fase 11](../proyecto/fase-11-seguridad.md) | Seguridad | Puertos, firewall, usuarios, permisos y logs | Ejecutar pruebas dentro del laboratorio autorizado | Informe de seguridad |
 | [33](../proyecto/evaluacion.md#preparar-la-demostracion) | [Cierre](../proyecto/entrega.md) | Cierre | Preparacion de defensa y demo final | Completar memoria, anexos y presentacion | Memoria final y demo preparada |
@@ -113,7 +113,7 @@ estas acciones, segun calendario del centro:
 | H5. VMs/LXC | 17-20 | Servidor y cliente desplegados con conectividad |
 | H6. Servicio ASO | 21-25 | Servicio funcional, probado y con logs |
 | H7. Automatizacion | 26-28 | Scripts Bash y playbook Ansible obligatorios |
-| H8. Continuidad | 29-30 | Backup y restauracion demostrada |
+| H8. Continuidad | 29-30 | Backups de ambos invitados y copia del servicio; fichero recuperado y verificado desde el cliente |
 | H9. Validacion | 31-32 | Pruebas de rendimiento y seguridad |
 | H10. Cierre | 33 + 1 h | Memoria, demo y defensa |
 

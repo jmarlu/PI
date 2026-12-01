@@ -262,6 +262,11 @@ Explica en tu memoria qué parte del incidente simulas y qué no has probado.
 
 ## Restaurar sin provocar otro incidente
 
+Los pasos siguientes se refieren a **restaurar un invitado completo**. En la
+fase 9 esa operación es una demostración docente o ampliación. El mínimo
+individual es [recuperar un fichero del servicio y verificarlo desde el cliente](copias-restauracion.md#recuperacion-fichero),
+además de crear los backups de ambos invitados y la copia del servicio.
+
 1. Registra backup elegido, alcance, fecha, ubicación y requisitos.
 2. Reserva espacio y un ID libre. No sobrescribas el original de ensayo.
 3. Restaura aislado de la red si podría duplicar IP o identidad.
@@ -285,3 +290,5 @@ no aporta esa continuidad. No se requieren clúster ni Ceph en la práctica.
 disco del anfitrión. Indica qué copia serviría en cada caso y qué no podrías
 recuperar. Integra la respuesta en
 [las fases de copias y validación de la práctica](../proyecto/fase-9-copias.md).
+El [taller de copias y restauración](copias-restauracion.md) desarrolla los pasos
+y las evidencias del ensayo.

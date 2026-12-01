@@ -12,7 +12,8 @@ partir de una configuración conocida. Documenta las decisiones en
 
 Opciones válidas:
 
-- VM Linux minimal con cloud-init.
+- VM Linux mínima. Puedes añadir cloud-init si utilizas una imagen preparada
+  y quieres automatizar el primer arranque; es una ampliación.
 - Contenedor LXC basado en plantilla Debian/Ubuntu.
 
 Configuración mínima de la plantilla:
@@ -27,6 +28,27 @@ Configuración mínima de la plantilla:
 - Limpieza de datos específicos antes de convertir en plantilla.
 
 ## Qué guardar en tu repositorio
+
+Para desarrollar esta fase puedes seguir el
+[ejemplo de VM](../proxmox/plantillas.md#ejemplo-vm) o el
+[ejemplo de LXC](../proxmox/plantillas.md#ejemplo-lxc). Utiliza solo la ruta
+que hayas justificado. Los IDs, direcciones y recursos de esos ejemplos
+se adaptan a tu diseño.
+
+Organiza `docs/04-plantilla-linux.md` en cuatro partes:
+
+1. **Origen y recursos:** distribución y versión, ISO o archivo CT, tipo de
+   invitado, ID, nombre, CPU, RAM, disco y almacenamiento.
+2. **Preparación:** usuario administrativo, paquetes, acceso y limpieza.
+   Distingue lo que hereda el clon de lo que se personaliza.
+3. **Conversión y clon de ensayo:** pasos, ID del clon, tipo de clon elegido
+   y dependencia de la base, si existe.
+4. **Pruebas y correcciones:** adapta la
+   [tabla de aceptación](../proxmox/plantillas.md#registro-validacion), anota
+   resultados reales y explica cualquier comprobación pendiente.
+
+Es una ayuda para documentar las tareas de esta fase. El clon de ensayo
+valida la base; `srv-aso` y `cli-linux` se despliegan en la fase 6.
 
 - Nombre de la plantilla.
 - Recursos asignados.

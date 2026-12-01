@@ -8,8 +8,12 @@ Despliega al menos estos dos sistemas:
 
 | Nombre | Tipo | Función | Recursos orientativos |
 |---|---|---|---|
-| `srv-aso` | VM o LXC | Servidor del servicio ASO | 1-2 vCPU, 1-2 GB RAM |
-| `cli-linux` | VM o LXC | Cliente de pruebas | 1 vCPU, 512 MB-1 GB RAM |
+| `srv-aso` | VM o LXC | Servidor del servicio ASO | 1–2 vCPU, 1–2 GiB de RAM |
+| `cli-linux` | VM o LXC | Cliente de pruebas | 1 vCPU, 512 MiB–1 GiB de RAM, sin escritorio |
+
+Son puntos de partida para sistemas ligeros. Usa el presupuesto aprobado
+en la fase 4 y comprueba el consumo de tu servicio; una VM con escritorio
+puede necesitar más memoria que el cliente LXC de este ejemplo.
 
 Créales una identidad y dirección propias a partir de la plantilla.
 Ambos van dentro de Proxmox. Registra su ID, nombre, IP, tipo y recursos

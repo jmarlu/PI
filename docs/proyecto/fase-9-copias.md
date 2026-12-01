@@ -12,9 +12,15 @@ Escribe el procedimiento en `docs/08-copias-restauracion.md`: debe permitirte
 repetir la recuperación sin improvisar rutas ni adivinar qué contiene cada
 copia.
 
+Sigue el [taller paso a paso de copias y restauración](../proxmox/copias-restauracion.md)
+para localizar los destinos, copiar ambos invitados y preparar el ensayo.
+La restauración completa de un invitado se demuestra en clase o se realiza
+como ampliación; el mínimo individual es la recuperación del fichero desde
+la copia del servicio, verificada desde el cliente. No se exige Proxmox Backup Server.
+
 ## Copia a nivel Proxmox
 
-Realiza al menos una copia de seguridad real desde Proxmox:
+Haz una copia de seguridad real de cada invitado desde Proxmox:
 
 - Backup de `srv-aso`.
 - Backup de `cli-linux`.
@@ -66,7 +72,8 @@ Ejemplo de estructura de destino:
 ## Qué guardar en tu repositorio
 
 - Captura o salida antes del cambio.
-- Backup creado.
+- Registro de la tarea de backup terminada y datos de la copia: ubicación,
+  fecha, tamaño y contenido. El archivo de backup se guarda fuera de GitHub.
 - Incidencia simulada.
 - Restauración.
 - Prueba final correcta.

@@ -14,7 +14,7 @@ plantilla sin completar no demuestra un criterio.
 | H3-H5 | Nodo, plantilla y dos máquinas que funcionan |
 | H6 | Servicio probado desde el cliente, con un acceso permitido y otro denegado |
 | H7 | Dos scripts Bash y Ansible ejecutados; explicación de resultados y errores |
-| H8 | Copia real y restauración con una prueba del dato recuperado |
+| H8 | Backups de ambos invitados y copia del servicio; recuperación de un fichero verificada desde el cliente ([fase 9](fase-9-copias.md)) |
 | H9-H10 | Medidas interpretadas, seguridad, memoria y defensa |
 
 **Bash y Ansible son obligatorios. Una instantánea no sustituye al backup.**

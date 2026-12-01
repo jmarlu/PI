@@ -62,20 +62,23 @@ Marca cada punto antes de entregar:
 - [ ] El nodo Proxmox arranca y es accesible.
 - [ ] He investigado el hardware y, si uso VirtualBox, los recursos del host y de la VM.
 - [ ] He entregado diagrama de red.
-- [ ] He creado una plantilla Linux.
+- [ ] He creado una plantilla Linux y validado un clon de ensayo con identidad propia.
 - [ ] He desplegado dos VMs o contenedores.
 - [ ] Las máquinas tienen IP, hostname y conectividad.
 - [ ] El servicio ASO funciona.
 - [ ] He probado el servicio desde un cliente.
 - [ ] He creado y ejecutado los scripts Bash obligatorios.
 - [ ] He creado y ejecutado el playbook Ansible obligatorio.
-- [ ] He realizado copia de seguridad.
-- [ ] He restaurado y verificado el servicio.
+- [ ] He creado los backups de `srv-aso` y `cli-linux` y la copia del servicio.
+- [ ] He recuperado un fichero de prueba y verificado una descarga nueva desde el cliente, con el tiempo registrado.
 - [ ] He hecho pruebas de rendimiento.
 - [ ] He hecho pruebas de seguridad dentro del laboratorio.
 - [ ] No he incluido secretos ni datos personales.
 - [ ] La memoria está en Markdown y es reproducible.
 - [ ] Puedo defender el proyecto sin leer la memoria.
+
+La restauración completa de un invitado es demostración docente o ampliación;
+se indica si se ha realizado, sin convertirla en otro mínimo de entrega.
 
 ## Criterios de calificación {#20-criterios-de-calificacion}
 

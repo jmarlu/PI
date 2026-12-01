@@ -8,19 +8,26 @@ Revisa qué has dejado accesible y si los permisos coinciden con lo que
 necesita el servicio. Realiza las pruebas solo dentro de tu laboratorio
 autorizado y completa `docs/09-rendimiento-seguridad.md` con los resultados.
 
-Pruebas obligatorias:
+En la consola de **`srv-aso`**, revisa puertos, servicios fallidos y avisos.
+Utiliza `sudo` cuando tu cuenta lo necesite para ver los procesos y registros:
 
 ```bash
-ss -tulpn
+sudo ss -tulpn
 systemctl --failed
-journalctl -p warning -n 30
+sudo journalctl -p warning -n 30
 ```
 
-Desde `cli-linux`, prueba puertos del servidor:
+Desde **`cli-linux`**, prueba los puertos previstos en tu diseño. Para SSH y
+Samba, por ejemplo, instala `nmap` si falta y consulta solo tu servidor:
 
 ```bash
-nmap -sV IP_SRV_ASO
+sudo apt install nmap
+nmap -sT -sV -p 22,445 IP_SRV_ASO
 ```
+
+Adapta la lista si tu servicio utiliza otros puertos. Compara el resultado
+con `ss` y explica las diferencias: que el servidor escuche en un puerto
+no garantiza que el cliente pueda alcanzarlo por esa red.
 
 Comprueba además:
 

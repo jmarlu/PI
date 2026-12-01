@@ -20,7 +20,7 @@ de tu equipo anfitrión y de VirtualBox cuando lo utilices, no solo páginas gen
 - [Configuración distribuida pmxcfs](https://pve.proxmox.com/pve-docs/chapter-pmxcfs.html).
 - [Usuarios, realms y permisos](https://pve.proxmox.com/pve-docs/chapter-pveum.html).
 - [Firewall](https://pve.proxmox.com/pve-docs/chapter-pve-firewall.html).
-- [Integración cloud-init](https://pve.proxmox.com/pve-docs/cloud-init.html).
+- [Integración cloud-init](https://pve.proxmox.com/wiki/Cloud-Init_Support).
 - [Backups y restauración](https://pve.proxmox.com/pve-docs/chapter-vzdump.html).
 - [KVM: invitados anidados](https://docs.kernel.org/virt/kvm/x86/running-nested-guests.html).
 - [Kernel Linux: presión de recursos PSI](https://docs.kernel.org/accounting/psi.html).
@@ -50,7 +50,7 @@ Bash, Ansible, rendimiento y defensa indicado en nuestras sesiones.
 | 7. Instalación | [Instalación](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo2/instalacion.md) · [Laboratorio VirtualBox](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo2/laboratorio.md) | El ejemplo usa Proxmox VE 7.1 y VirtualBox 6.1.34. Adaptar a la versión autorizada y al diseño local; el adaptador puente del curso no es la configuración de referencia de esta práctica. |
 | 8. Acceso al nodo | [Acceso web](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo2/acceso.md) · [Interfaz](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo2/vista_general.md) | Comprobar opciones en la versión instalada. Para repositorios y actualización, seguir la documentación oficial y la guía de clase. |
 | 10. Almacenamiento | [Almacenamiento](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo4/almacenamiento.md) · [Directory](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo4/directory.md) | Usar los discos y la capacidad previstos en el inventario; justificar dónde se guardan las copias. |
-| 11. Usuarios y permisos | [Usuarios y grupos](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo8/usuarios.md) · [Permisos](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo8/permisos.md) | Aplicar roles al ámbito necesario y demostrar una operación permitida y otra denegada. |
+| 11. Usuarios y permisos | [Usuarios y grupos](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo8/usuarios.md) · [Permisos](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo8/permisos.md) | Identificar las cuentas administrativas y su alcance. Si se acuerda crear un usuario limitado, comprobar una operación permitida y otra denegada. |
 | 13. Linux base | [VM Linux](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo3/creacion_linux.md) · [Contenedor LXC](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo6/contenedor.md) | Elegir VM o LXC según la modalidad validada. La actividad Windows del curso no forma parte de esta entrega. |
 | 14. Agente del invitado | [QEMU guest agent](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo3/agent.md) | Aplicable a VMs QEMU/KVM; en LXC seguir la preparación de acceso de nuestra guía. |
 | 15. Plantilla y clon | [Plantillas](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo5/plantillas.md) · [Clonación](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo5/clonacion.md) | Completar con la limpieza e identidad de clones exigidas en la práctica; distinguir plantilla VM de plantilla LXC. |
@@ -58,9 +58,9 @@ Bash, Ansible, rendimiento y defensa indicado en nuestras sesiones.
 | 17. Servidor | [Gestión de VMs](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo3/gestion.md) · [Gestión de LXC](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo6/gestion.md) | Desplegar srv-aso desde la plantilla propia y registrar sus recursos e identidad. |
 | 18. Cliente | [Gestión de VMs](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo3/gestion.md) · [Gestión de LXC](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo6/gestion.md) | Desplegar cli-linux y comprobar que su identidad y dirección no coinciden con las del servidor. |
 | 19. Conectividad | [VM en red interna](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo7/conexion_red_intena.md) · [LXC en red interna](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo7/conexion_red_intena2.md) | Adaptar interfaces e IP al diagrama propio y documentar los recorridos cliente-servidor. |
-| 29. Copias | [Snapshots](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo5/snapshot.md) · [Backups](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo5/backup.md) | En este proyecto son obligatorias la copia del invitado y la del servicio. Distinguir snapshot de backup. |
-| 30. Restauración | [Backups y restauración](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo5/backup.md) | Demostrar la recuperación del invitado y del servicio, comprobar datos desde el cliente y registrar tiempos reales. |
-| 32. Cortafuegos | [Cortafuegos Proxmox](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo7/cortafuegos.md) | Revisar la documentación oficial de la versión instalada y probar reglas dentro del laboratorio autorizado conservando el acceso de gestión. |
+| 29. Copias | [Snapshots](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo5/snapshot.md) · [Backups](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo5/backup.md) | Hacer una copia de cada invitado y otra del servicio. Distinguir snapshot de backup y registrar el destino real. |
+| 30. Restauración | [Backups y restauración](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo5/backup.md) | Recuperar un fichero de prueba del servicio, comprobar su contenido desde el cliente y registrar el tiempo. La restauración completa de un invitado se demuestra en clase o se realiza como ampliación. |
+| 32. Cortafuegos | [Cortafuegos Proxmox](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo7/cortafuegos.md) | Apoyo opcional si se acuerda trabajar el firewall. La revisión obligatoria trata los servicios expuestos, las actualizaciones y los riesgos del laboratorio. |
 
 Para repasar conceptos antes de trabajar con invitados: [Virtualización](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo1/virtualizacion.md) · [Tipos de virtualización](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo1/tipos.md) · [Proxmox y LXC](https://github.com/iesgn/curso_proxmox_cep/blob/main/modulo6/introduccion.md).
 
@@ -118,7 +118,7 @@ Consulta el manual de tu versión si una opción no coincide con la captura.
 [captura oficial de métricas Proxmox VE 9.0](https://www.proxmox.com/images/proxmox/screenshots/Proxmox-VE-9-0-Metrics.png).
 Crédito: **Proxmox Server Solutions GmbH**.
 La captura se conserva sin alterar y se usa como referencia didáctica.
-La [información de medios de Proxmox](https://www.proxmox.com/en/?catid=11&id=737%3Amedia-kit-2&view=article)
+La [información de medios de Proxmox](https://www.proxmox.com/en/about/company-details/media-kit)
 permite utilizar capturas con atribución.
 
 Los esquemas Mermaid de capas, red, almacenamiento, clones y recuperación

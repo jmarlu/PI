@@ -87,6 +87,7 @@ opcional y requiere autorización del profesor.
 - [ ] Inventario
 - [ ] Diagrama de red
 - [ ] Instalacion Proxmox
+- [ ] Configuracion base: red, almacenamiento, accesos y recursos
 - [ ] Plantilla Linux
 - [ ] VMs/LXC
 - [ ] Servicio ASO
@@ -265,7 +266,6 @@ EOF_HARDWARE
 
 for doc in \
   02-diagrama-red.md \
-  03-instalacion-proxmox.md \
   04-plantilla-linux.md \
   05-vms-lxc.md \
   06-servicio-aso.md \
@@ -296,6 +296,91 @@ do
 [Volver al indice](../README.md)
 EOF_DOC
 done
+
+cat > "$project_dir/docs/03-instalacion-proxmox.md" <<'EOF_NODO'
+# Instalación y configuración del nodo Proxmox
+
+Completa aquí las fases 3 y 4. Escribe lo que has hecho en tu equipo y enlaza
+las capturas o salidas que lo muestran. Si reinstalas o cambias de equipo,
+indica qué configuración utilizas ahora y qué datos son de un intento anterior.
+
+## Fase 3. Instalación
+
+### Equipo y máquina de Proxmox
+
+| Dato | Configuración que utilizo | Cómo lo he comprobado |
+|---|---|---|
+| Equipo anfitrión y sistema operativo | | |
+| Versión de VirtualBox y de Proxmox | | |
+| CPU, RAM y disco de la VM exterior | | |
+| Adaptadores de VirtualBox | | |
+| Nombre del nodo y dirección de gestión | | |
+| KVM interno o alternativa LXC acordada | | |
+
+### Pasos y comprobaciones
+
+Explica cómo instalaste Proxmox y cómo entras al panel desde el anfitrión.
+Incluye el resultado de hostnamectl, ip -br addr, pveversion y df -h,
+indicando que se han ejecutado en el nodo.
+
+## Fase 4. Configuración base
+
+### Almacenamiento y copias previstas
+
+| Almacenamiento | Contenido que admite | Espacio libre | Para qué lo usaré |
+|---|---|---|---|
+| | | | |
+
+Contrasta el panel con pvesm status y df -h. Explica qué entradas comparten
+disco o sistema de archivos, dónde irán las copias y cuánto espacio queda
+en el ordenador anfitrión. La copia real se hará en la fase 9.
+
+### Red y conectividad
+
+| Puente | Interfaz y adaptador de VirtualBox | IP y máscara | Gateway, si corresponde |
+|---|---|---|---|
+| | | | |
+
+Relaciona la tabla con el diagrama y muestra ip -br addr e ip route.
+Comprueba por separado el panel, la resolución DNS y el acceso al repositorio
+autorizado. Si una prueba falla, explica el error y qué queda por resolver.
+
+### Cuentas y permisos
+
+| Cuenta y dominio de autenticación | Qué puede administrar | Uso |
+|---|---|---|
+| | | |
+
+Indica el estado del firewall y cómo queda aislado el laboratorio. Crear una
+cuenta limitada o activar el firewall depende de lo acordado en clase.
+Mantén contraseñas y claves privadas fuera del documento.
+
+### Reparto de recursos actualizado
+
+Anota primero la RAM total del anfitrión, la asignada a la VM Proxmox y lo
+que queda fuera de ella. Después reparte la memoria y el disco dentro del nodo:
+
+| Elemento dentro de Proxmox | CPU/vCPU | RAM | Disco y almacenamiento | Motivo |
+|---|---|---|---|---|
+| Sistema del nodo | | | | |
+| srv-aso | | | | |
+| cli-linux | | | | |
+| Plantilla, ISO, copias y margen | | | | |
+
+Muestra los cálculos y conserva las unidades. La reserva del anfitrión no
+se vuelve a sumar dentro de Proxmox; local y una carpeta de copias pueden
+compartir el mismo espacio. La plantilla apagada ocupa disco, no RAM activa.
+
+## Incidencias y cambios
+
+Explica qué falló, qué comprobaste, qué cambiaste y cuál fue el resultado.
+
+## Conclusión
+
+Resume qué funciona y qué falta comprobar antes de preparar la plantilla Linux.
+
+[Volver al índice](../README.md)
+EOF_NODO
 
 cat > "$project_dir/docs/10-memoria-tecnica.md" <<'EOF_MEMORIA'
 # Memoria tecnica: nodo Proxmox individual

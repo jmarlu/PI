@@ -354,6 +354,35 @@ La fase está lista cuando el panel es accesible, el nodo tiene la
 conectividad prevista, los almacenamientos están disponibles y el
 reparto de recursos deja margen para continuar.
 
+## Un ejemplo para interpretar las comprobaciones
+
+Supón que tu nodo tiene `local`, `local-lvm` y una carpeta `backups`.
+`local` y `backups` muestran unos 24 GiB libres porque ambos son directorios
+del mismo sistema de archivos. No dispones de 48 GiB: lo que guardes en uno
+reduce el espacio disponible para el otro. `local-lvm` es otro almacenamiento,
+destinado a discos de invitados; una plantilla de VM necesita espacio allí,
+mientras que el archivo descargado para crear un LXC se guarda donde se
+admita contenido de plantilla CT.
+
+En la red de referencia, `ip route` debe mostrar **una sola ruta por defecto**,
+por `vmbr0` hacia `10.0.2.1`. `vmbr1` tiene la dirección de gestión, pero no
+otro gateway. Si el panel abre y `apt update` termina con un error 401,
+has comprobado el acceso al panel, no una actualización correcta. Revisa con
+el profesor el repositorio que corresponde a tu instalación y repite la prueba.
+
+Estas son preguntas útiles para revisar tu propio caso:
+
+| Lo que revisas | Qué debes poder explicar |
+|---|---|
+| Almacenamiento | Dónde irá cada contenido, cuánto espacio queda y qué entradas comparten disco |
+| Red | Qué adaptador corresponde a cada puente, cuál es la ruta por defecto y si DNS y repositorios funcionan |
+| Accesos | Qué cuentas usas y qué pueden hacer; si solo usas `root@pam`, indica su alcance administrativo |
+| Recursos | Cuánto queda para el ordenador anfitrión y cómo se reparte la memoria y el disco dentro de Proxmox |
+
+No copies las cifras del ejemplo como resultado. Guarda tus salidas y explica
+con una frase qué muestran. Si todavía no has hecho una comprobación,
+déjala pendiente en lugar de dar por terminada toda la fase.
+
 ---
 
 [Anterior](fase-3-instalacion.md) · [Fase 5: Plantilla Linux](fase-5-plantilla.md)

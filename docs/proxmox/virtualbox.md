@@ -36,7 +36,9 @@ Ejemplo de punto de partida para un host con 16 GiB reales: VM Proxmox de
 8 GiB y hasta 8 GiB restantes para el host y sus aplicaciones. Dentro de la VM
 puedes estudiar reservas de 2 GiB al nodo, 2 GiB al servidor y 1 GiB al cliente,
 manteniendo margen. **Es una estimación, no una garantía de viabilidad.**
-La CPU i3 concreta, el disco y la carga del host deben investigarse.
+Investiga el modelo concreto de CPU, el disco y la carga del anfitrión. Si el
+equipo tiene 8 GB, empieza por el
+[presupuesto para un equipo con poca memoria](recursos.md#equipo-con-poca-memoria).
 
 ## 2. Crear la VM exterior
 
@@ -47,7 +49,7 @@ En VirtualBox, pulsa *Nueva* y prepara una instalación manual:
 | Nombre | `pve-apellido` |
 | Tipo/arquitectura | Linux, Debian de 64 bits o equivalente de la versión |
 | Instalación desatendida | Omitir; seguir el instalador Proxmox |
-| Memoria | 6-8 GiB, dejando margen suficiente al anfitrión |
+| Memoria | 6–8 GiB si el anfitrión tiene margen; con menos RAM, revisar el presupuesto antes de crear la VM |
 | CPU | 2 vCPU; ampliar solo con justificación |
 | Disco | VDI, 80 GiB orientativos, en una carpeta con espacio real suficiente |
 | ISO | Proxmox VE de la versión autorizada, con SHA-256 contrastado |
